@@ -1,0 +1,46 @@
+/* Import Bootstrap Icons */
+@import 'bootstrap-icons/font/bootstrap-icons.css';
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.navbar {
+  display: flex;
+  align-items: center;
+  padding: 0.5rem 1rem;
+  background: #ad0c0c;
+  color: #fff;
+}
+
+.navbar-brand {
+  font-weight: bold;
+  margin-right: 1rem;
+}
+
+.navbar-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+}
+
+.navbar-links li.right {
+  margin-left: auto;
+}
+
+.navbar-links a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.navbar-links a.active {
+  text-decoration: underline;
+}
+
+.page-container {
+  padding: 1rem;
+}

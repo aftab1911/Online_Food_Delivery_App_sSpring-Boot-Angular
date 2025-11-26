@@ -1,0 +1,78 @@
+
+<nav class="custom-navbar">
+
+  <!-- LEFT SECTION -->
+  <div class="left-section">
+    <div class="custom-navbar-brand">Quick Bite</div>
+  </div>
+
+  <!-- CENTER NAV LINKS -->
+  <ul class="custom-navbar-links">
+
+    <!-- USER ROUTES -->
+    <li *ngIf="isLoggedIn && !isAdmin && !isDeliveryAgent">
+      <a routerLink="/restaurants" routerLinkActive="active">Home</a>
+    </li>
+
+    <li *ngIf="isLoggedIn && !isAdmin && !isDeliveryAgent">
+      <a routerLink="/cart" routerLinkActive="active">Cart</a>
+    </li>
+
+    <li *ngIf="isLoggedIn && !isAdmin && !isDeliveryAgent">
+      <a routerLink="/orders" routerLinkActive="active">My Orders</a>
+    </li>
+
+    <li *ngIf="isLoggedIn && !isAdmin && !isDeliveryAgent">
+      <a routerLink="/profile" routerLinkActive="active">Profile</a>
+    </li>
+
+    <li *ngIf="isLoggedIn && !isAdmin && !isDeliveryAgent">
+      <a routerLink="/addresses" routerLinkActive="active">Addresses</a>
+    </li>
+
+    <!-- ADMIN ROUTES -->
+    <li *ngIf="isAdmin">
+      <a routerLink="/admin" routerLinkActive="active">Dashboard</a>
+    </li>
+
+    <li *ngIf="isAdmin">
+      <a routerLink="/admin/restaurants" routerLinkActive="active">Restaurants</a>
+    </li>
+
+    <li *ngIf="isAdmin">
+      <a routerLink="/admin/customers" routerLinkActive="active">Users</a>
+    </li>
+
+    <li *ngIf="isAdmin">
+      <a routerLink="/admin/delivery-agents" routerLinkActive="active">Delivery Agents</a>
+    </li>
+
+    <!-- DELIVERY AGENT ROUTES -->
+    <li *ngIf="isDeliveryAgent">
+      <a routerLink="/delivery" routerLinkActive="active">Delivery Dashboard</a>
+    </li>
+
+  </ul>
+
+  <!-- RIGHT SECTION -->
+  <div class="right-section">
+
+    <!-- Show Log Out when logged in -->
+    <button *ngIf="isLoggedIn" class="logout-btn" (click)="logout()">
+      <i class="bi bi-box-arrow-right"></i>
+      Log Out
+    </button>
+
+    <!-- Show Login when logged out -->
+    <a *ngIf="!isLoggedIn" routerLink="/login" class="login-btn">
+      <i class="bi bi-box-arrow-in-right"></i>
+      Login
+    </a>
+
+  </div>
+
+</nav>
+
+<main class="page-container">
+  <router-outlet></router-outlet>
+</main>
